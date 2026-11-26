@@ -44,6 +44,7 @@ function Navbar() {
           href="/resume.pdf"
           download
           className="hidden items-center gap-2 rounded-full bg-[#6D5BD0] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#5948BC] md:flex"
+          style={{ padding: "6px 7px" }}
         >
           <Download size={17} />
           Download Resume
