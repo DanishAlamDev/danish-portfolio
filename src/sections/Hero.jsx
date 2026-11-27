@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import profileImage from "../assets/profile.jpg";
@@ -7,19 +6,17 @@ function Hero() {
   return (
     <section
       id="home"
-      className="container flex min-h-[85vh] items-center py-20"
+      // className="container flex min-h-[80vh] items-center py-20"
+      className="container flex min-h-[70vh] items-center pt-7 pb-12"
     >
       <div className="grid w-full items-center gap-12 md:grid-cols-2">
-
         {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <p className="mb-4 font-semibold text-[#6D5BD0]">
-            HELLO, I'M
-          </p>
+          <p className="mb-4 font-semibold text-[#6D5BD0]">HELLO, I'M</p>
 
           <h1 className="text-4xl font-bold leading-tight text-[#1F1B2E] sm:text-5xl lg:text-6xl">
             MD Danish Alam
@@ -30,9 +27,9 @@ function Hero() {
           </h2>
 
           <p className="mt-6 max-w-xl leading-8 text-[#6B6880]">
-            I build modern, scalable web applications with React.js,
-            Node.js, Express.js and MySQL. Passionate about solving
-            problems and creating meaningful digital experiences.
+            I build modern, scalable web applications with React.js, Node.js,
+            Express.js and MySQL. Passionate about solving problems and creating
+            meaningful digital experiences.
           </p>
 
           {/* Buttons */}
@@ -94,7 +91,6 @@ function Hero() {
             />
           </div>
         </motion.div>
-
       </div>
     </section>
   );
