@@ -1,22 +1,42 @@
+
 import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
+
+import {
+  FaGithub,
+  FaLinkedin,
+  FaReact,
+  FaJs,
+  FaNodeJs,
+  FaDatabase,
+} from "react-icons/fa";
+
 import profileImage from "../assets/profile.jpg";
+
+const technologies = [
+  { name: "React.js", icon: FaReact, color: "#61DAFB" },
+  { name: "JavaScript", icon: FaJs, color: "#F7DF1E" },
+  { name: "Node.js", icon: FaNodeJs, color: "#339933" },
+  { name: "MySQL", icon: FaDatabase, color: "#4479A1" },
+];
 
 function Hero() {
   return (
     <section
       id="home"
-      // className="container flex min-h-[80vh] items-center py-20"
       className="container flex min-h-[70vh] items-center pt-7 pb-12"
     >
       <div className="grid w-full items-center gap-12 md:grid-cols-2">
+
         {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <p className="mb-4 font-semibold text-[#6D5BD0]">HELLO, I'M</p>
+          <p className="mb-4 font-semibold text-[#6D5BD0]">
+            HELLO, I'M
+          </p>
 
           <h1 className="text-4xl font-bold leading-tight text-[#1F1B2E] sm:text-5xl lg:text-6xl">
             MD Danish Alam
@@ -31,6 +51,26 @@ function Hero() {
             Express.js and MySQL. Passionate about solving problems and creating
             meaningful digital experiences.
           </p>
+
+          {/* Technology Stack */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {technologies.map((tech) => {
+              const Icon = tech.icon;
+
+              return (
+                <motion.div
+                  key={tech.name}
+                  whileHover={{ y: -3 }}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#E7E3DC] bg-white px-3 py-2 shadow-sm"
+                >
+                  <Icon size={18} color={tech.color} />
+                  <span className="text-sm font-medium text-[#1F1B2E]">
+                    {tech.name}
+                  </span>
+                </motion.div>
+              );
+            })}
+          </div>
 
           {/* Buttons */}
           <div className="mt-8 flex flex-wrap gap-4">
@@ -54,14 +94,16 @@ function Hero() {
             </a>
           </div>
 
-          {/* Social Links */}
-          <div className="mt-8 flex gap-6">
+          {/* Social Links with Logos */}
+          <div className="mt-8 flex items-center gap-6">
+
             <a
               href="https://github.com/DanishAlamDev"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-[#6B6880] transition hover:text-[#6D5BD0]"
+              className="inline-flex items-center gap-2 font-semibold text-[#6B6880] transition hover:text-[#6D5BD0]"
             >
+              <FaGithub size={21} />
               GitHub
             </a>
 
@@ -69,10 +111,12 @@ function Hero() {
               href="https://linkedin.com/in/mddanishalam98"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-[#6B6880] transition hover:text-[#6D5BD0]"
+              className="inline-flex items-center gap-2 font-semibold text-[#6B6880] transition hover:text-[#6D5BD0]"
             >
+              <FaLinkedin size={21} />
               LinkedIn
             </a>
+
           </div>
         </motion.div>
 
@@ -91,6 +135,7 @@ function Hero() {
             />
           </div>
         </motion.div>
+
       </div>
     </section>
   );

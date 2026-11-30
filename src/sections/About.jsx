@@ -1,6 +1,27 @@
 
 import { motion } from "framer-motion";
 
+import {
+  FaReact,
+  FaJs,
+  FaNodeJs,
+  FaServer,
+  FaDatabase,
+  FaCode,
+  FaLightbulb,
+} from "react-icons/fa";
+
+const technicalFocus = [
+  { name: "React.js", icon: FaReact, color: "#61DAFB" },
+  { name: "JavaScript", icon: FaJs, color: "#F7DF1E" },
+  { name: "Node.js", icon: FaNodeJs, color: "#339933" },
+  { name: "Express.js", icon: FaServer, color: "#333333" },
+  { name: "MySQL", icon: FaDatabase, color: "#4479A1" },
+  { name: "Redis", icon: FaDatabase, color: "#DC382D" },
+  { name: "REST APIs", icon: FaCode, color: "#6D5BD0" },
+  { name: "Problem Solving", icon: FaLightbulb, color: "#E5A000" },
+];
+
 function About() {
   return (
     <section id="about" className="section">
@@ -66,6 +87,7 @@ function About() {
             transition={{ duration: 0.6 }}
             className="grid grid-cols-2 gap-5"
           >
+            {/* Experience Card */}
             <div className="rounded-2xl border border-[#E7E3DC] bg-white p-7">
               <h3 className="mb-2 text-4xl font-bold text-[#6D5BD0]">
                 2+
@@ -75,6 +97,7 @@ function About() {
               </p>
             </div>
 
+            {/* Users Card */}
             <div className="rounded-2xl border border-[#E7E3DC] bg-white p-7">
               <h3 className="mb-2 text-4xl font-bold text-[#6D5BD0]">
                 50+
@@ -84,29 +107,33 @@ function About() {
               </p>
             </div>
 
+            {/* Technical Focus Card */}
             <div className="col-span-2 rounded-2xl border border-[#E7E3DC] bg-white p-7">
-              <h3 className="mb-3 text-xl font-bold text-[#1F1B2E]">
+              <h3 className="mb-5 text-xl font-bold text-[#1F1B2E]">
                 My Technical Focus
               </h3>
 
               <div className="flex flex-wrap gap-3">
-                {[
-                  "React.js",
-                  "JavaScript",
-                  "Node.js",
-                  "Express.js",
-                  "MySQL",
-                  "Redis",
-                  "REST APIs",
-                  "Problem Solving",
-                ].map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full bg-[#EDE9FB] px-4 py-2 text-sm font-medium text-[#6D5BD0]"
-                  >
-                    {skill}
-                  </span>
-                ))}
+                {technicalFocus.map((skill) => {
+                  const Icon = skill.icon;
+
+                  return (
+                    <motion.span
+                      key={skill.name}
+                      whileHover={{ y: -3, scale: 1.03 }}
+                      transition={{ duration: 0.2 }}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#E7E3DC] bg-white px-3.5 py-2 text-sm font-medium text-[#1F1B2E] shadow-sm transition hover:border-[#A99BE8] hover:shadow-md"
+                    >
+                      <Icon
+                        size={17}
+                        color={skill.color}
+                        className="shrink-0"
+                      />
+
+                      {skill.name}
+                    </motion.span>
+                  );
+                })}
               </div>
             </div>
           </motion.div>
